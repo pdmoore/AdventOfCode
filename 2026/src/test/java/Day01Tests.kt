@@ -13,9 +13,7 @@ class Day01Tests {
     @Test
     fun `part 1 example`() {
         val input = PuzzleInput.asIntegerListFrom("data/day01_example.txt")
-
         val actual = solvePart1(input, MOST_FREQUENT_IDS)
-
         assertEquals(186276, actual)
     }
 
@@ -40,28 +38,26 @@ class Day01Tests {
         assertEquals(449414595, actual)
     }
 
-    private fun pairs(idCounts: MutableMap<Int, Int>, ascending: Boolean): List<Pair<Int, Int>> {
-        if (ascending) {
-            return idCounts.toList()
-                .sortedBy { (_, count) -> count }
-                .take(3)
-        } else {
-            return idCounts.toList()
-                .sortedByDescending { (_, count) -> count }
-                .take(3)
-        }
-    }
-
-    private fun solvePart1(input: MutableList<Int?>, whichThreeIds: Boolean): Int {
+    private fun solvePart1(input: MutableList<Int?>, sortOrder: Boolean): Int {
         val idCounts: MutableMap<Int, Int> = mutableMapOf()
         for (id in input) {
             idCounts[id as Int] = idCounts.getOrDefault(id, 0) + 1
         }
 
-        val topThreeMapped = pairs(idCounts, whichThreeIds)
+        return topThreeIdCountPairs(idCounts, sortOrder)
+            .map { it.first }
+            .reduceRight { i, acc -> acc * i }
+    }
 
-        val topThree = topThreeMapped.map { it.first }
-        val actual = topThree.reduceRight { i, acc -> acc * i }
-        return actual
+    private fun topThreeIdCountPairs(idCounts: MutableMap<Int, Int>, ascending: Boolean): List<Pair<Int, Int>> {
+        if (ascending == MOST_FREQUENT_IDS) {
+            return idCounts.toList()
+                .sortedByDescending { (_, count) -> count }
+                .take(3)
+        } else {
+            return idCounts.toList()
+                .sortedBy { (_, count) -> count }
+                .take(3)
+        }
     }
 }
