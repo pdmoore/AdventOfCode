@@ -28,6 +28,14 @@ class Day01Tests {
         assertEquals(193050, actual)
     }
 
+    @Test
+    fun `part 2 solution`() {
+        val input = PuzzleInput.asIntegerListFrom("data/day01.txt")
+        val actual = solvePart2(input)
+        assertEquals(449414595, actual)
+    }
+
+
     private fun solvePart2(input: MutableList<Int>): Int {
         val idCounts: MutableMap<Int, Int> = mutableMapOf()
         for (id in input) {
