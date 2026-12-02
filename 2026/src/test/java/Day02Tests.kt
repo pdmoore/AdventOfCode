@@ -9,25 +9,26 @@ class Day02Tests {
     fun `part 1 first example`() {
         val map = "roygbv"
         val program = "obbvb"
-        val actual = solvePart1(map, program)
+        val actual = solvePart1(program)
         assertEquals(16, actual);
     }
 
     @Test
     fun `part 1 other examples`() {
-        assertEquals(11, solvePart1("roygbv", "roygbv"));
-        assertEquals(30, solvePart1("roygbv", "vbgyor"));
-        assertEquals(35, solvePart1("roygbv", "vvvvvv"));
+        assertEquals(11, solvePart1("roygbv"));
+        assertEquals(30, solvePart1("vbgyor"));
+        assertEquals(35, solvePart1("vvvvvv"));
     }
 
     @Test
     fun `part 1 solution`() {
         val program = asStringFrom("data/day02.txt")
-        val actual = solvePart1("roygbv", program)
+        val actual = solvePart1(program)
         assertEquals(3337, actual)
     }
 
-    private fun solvePart1(map: String, program: String): Int {
+    private fun solvePart1(program: String): Int {
+        val map = "roygbv"
         var index = 0;
         var distance = 0
 
