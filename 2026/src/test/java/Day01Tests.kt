@@ -40,20 +40,20 @@ class Day01Tests {
 
     private fun solvePart1(input: MutableList<Int?>, sortOrder: Boolean): Int {
         val idCounts: MutableMap<Int, Int> = mutableMapOf()
-        for (id in input) {
+        input.forEach { id ->
             idCounts[id as Int] = idCounts.getOrDefault(id, 0) + 1
         }
 
         return topThreeIdCountPairs(idCounts, sortOrder)
             .map { it.first }
-            .reduceRight { i, acc -> acc * i }
+            .reduceRight { i, product -> product * i }
     }
-
     private fun topThreeIdCountPairs(idCounts: MutableMap<Int, Int>, ascending: Boolean): List<Pair<Int, Int>> {
-        val comparator = if (ascending == MOST_FREQUENT_IDS) {
-            compareByDescending<Pair<Int, Int>> { (_, count) -> count }
-        } else {
+
+        val comparator = if (ascending) {
             compareBy<Pair<Int, Int>> { (_, count) -> count }
+        } else {
+            compareByDescending { (_, count) -> count }
         }
 
         return idCounts.toList()
