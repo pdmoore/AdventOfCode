@@ -1,6 +1,5 @@
 package com.pdmoore.aoc
 
-import com.pdmoore.aoc.PuzzleInput.asStringFrom
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
@@ -22,7 +21,7 @@ class Day02Tests {
 
     @Test
     fun `part 1 solution`() {
-        val program = asStringFrom("data/day02.txt")
+        val program = PuzzleInput.asStringFrom("data/day02.txt")
         val actual = solvePart1(program)
         assertEquals(3337, actual)
     }
