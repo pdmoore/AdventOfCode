@@ -32,6 +32,13 @@ class Day02Tests {
         assertEquals(103, solvePart2("roygbvroygbvroygbv"))
     }
 
+    @Test
+    fun `part 2 solution`() {
+        val program = PuzzleInput.asStringFrom("data/day02.txt")
+        val actual = solvePart2(program)
+        assertEquals(5539, actual)
+    }
+
     private fun solvePart1(program: String): Int {
         val map = "roygbv"
         var index = 0;
