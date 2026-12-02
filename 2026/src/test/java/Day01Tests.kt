@@ -50,14 +50,14 @@ class Day01Tests {
     }
 
     private fun topThreeIdCountPairs(idCounts: MutableMap<Int, Int>, ascending: Boolean): List<Pair<Int, Int>> {
-        if (ascending == MOST_FREQUENT_IDS) {
-            return idCounts.toList()
-                .sortedByDescending { (_, count) -> count }
-                .take(3)
+        val comparator = if (ascending == MOST_FREQUENT_IDS) {
+            compareByDescending<Pair<Int, Int>> { (_, count) -> count }
         } else {
-            return idCounts.toList()
-                .sortedBy { (_, count) -> count }
-                .take(3)
+            compareBy<Pair<Int, Int>> { (_, count) -> count }
         }
+
+        return idCounts.toList()
+            .sortedWith(comparator)
+            .take(3)
     }
 }
