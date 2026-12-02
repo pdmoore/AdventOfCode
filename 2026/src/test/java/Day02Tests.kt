@@ -6,9 +6,7 @@ import org.junit.jupiter.api.Test
 class Day02Tests {
     @Test
     fun `part 1 first example`() {
-        val map = "roygbv"
-        val program = "obbvb"
-        val actual = solvePart1(program)
+        val actual = solvePart1("obbvb")
         assertEquals(16, actual);
     }
 
@@ -26,6 +24,14 @@ class Day02Tests {
         assertEquals(3337, actual)
     }
 
+    @Test
+    fun `part 2 examples`() {
+        assertEquals(32, solvePart2("rybryb"))
+        assertEquals(33, solvePart2("vrvbvg"))
+        assertEquals(55, solvePart2("groovyyoyo"))
+        assertEquals(103, solvePart2("roygbvroygbvroygbv"))
+    }
+
     private fun solvePart1(program: String): Int {
         val map = "roygbv"
         var index = 0;
@@ -39,4 +45,48 @@ class Day02Tests {
         }
         return distance
     }
+
+    private fun solvePart2(program: String): Int {
+
+        // sort incoming programinto rvbgyo groupings
+//        val sortedProgram =program.groupBy { it }
+//            .values.joinToString("") { it.joinToString("")}
+
+//        val charComparator = Comparator<Char> { a, b ->
+//            val charOrder1  = colorValue(a)
+//            val charOrder2 = colorValue(b)
+//            charOrder1.compareTo(charOrder2)
+//        }
+//        val sortedProgram = program.toCharArray()
+//            .sortedWith(charComparator)
+//            .joinToString("")
+
+        val sortedProgramChars = program.toCharArray()
+        var sortedProgram = ""
+        val grabCharsInThisOrder = "rvbgyo"
+        grabCharsInThisOrder.forEach { mapChar ->
+            sortedProgramChars.forEach {
+                if (it == mapChar) {
+                    sortedProgram += mapChar
+                }
+            }
+        }
+
+//        return solvePart1("rrbbyy")
+        return solvePart1(sortedProgram)
+    }
+
+//    private fun colorValue(a: Char): Int {
+//        when (a) {
+//            'r' -> return 1
+//            'o' -> return 2
+//            'y' -> return 3
+//            'g' -> return 4
+//            'b' -> return 5
+//            'v' -> return 6
+//        }
+//        return TODO("Provide the return value")
+//    }
+
+
 }
