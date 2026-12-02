@@ -5,8 +5,6 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
 class Day02Tests {
-
-
     @Test
     fun `part 1 first example`() {
         val map = "roygbv"
@@ -33,17 +31,12 @@ class Day02Tests {
         var index = 0;
         var distance = 0
 
-        for (instruction in program) {
-            index += 1
-            distance += 1
-            if (index >= map.length) index = 0
-            while (map[index] != instruction) {
+        program.forEach { instruction ->
+            do {
                 distance += 1
-                index += 1
-                if (index >= map.length) index = 0
-            }
+                index = (index + 1) % map.length
+            } while (map[index] != instruction)
         }
-
         return distance
     }
 }
