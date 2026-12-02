@@ -55,45 +55,29 @@ class Day02Tests {
 
     private fun solvePart2(program: String): Int {
 
-        // sort incoming programinto rvbgyo groupings
-//        val sortedProgram =program.groupBy { it }
-//            .values.joinToString("") { it.joinToString("")}
-
-//        val charComparator = Comparator<Char> { a, b ->
-//            val charOrder1  = colorValue(a)
-//            val charOrder2 = colorValue(b)
-//            charOrder1.compareTo(charOrder2)
-//        }
-//        val sortedProgram = program.toCharArray()
-//            .sortedWith(charComparator)
-//            .joinToString("")
-
-        val sortedProgramChars = program.toCharArray()
-        var sortedProgram = ""
-        val grabCharsInThisOrder = "rvbgyo"
-        grabCharsInThisOrder.forEach { mapChar ->
-            sortedProgramChars.forEach {
-                if (it == mapChar) {
-                    sortedProgram += mapChar
-                }
-            }
+        val charComparator = Comparator<Char> { a, b ->
+            val charOrder1  = colorValue(a)
+            val charOrder2 = colorValue(b)
+            charOrder1.compareTo(charOrder2)
         }
+        val sortedProgram = program.toCharArray()
+            .sortedWith(charComparator)
+            .joinToString("")
 
-//        return solvePart1("rrbbyy")
         return solvePart1(sortedProgram)
     }
 
-//    private fun colorValue(a: Char): Int {
-//        when (a) {
-//            'r' -> return 1
-//            'o' -> return 2
-//            'y' -> return 3
-//            'g' -> return 4
-//            'b' -> return 5
-//            'v' -> return 6
-//        }
-//        return TODO("Provide the return value")
-//    }
+    private fun colorValue(colorChar: Char): Int {
+        when (colorChar) {
+            'r' -> return 1
+            'v' -> return 2
+            'b' -> return 3
+            'g' -> return 4
+            'y' -> return 5
+            'o' -> return 6
+        }
+        return TODO("unsupported color: " + colorChar)
+    }
 
 
 }
